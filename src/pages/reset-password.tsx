@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { ShoppingBag, Lock, Eye, EyeOff, CheckCircle2, Loader2, Check } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useNavigate } from 'react-router-dom';
 
 interface ResetPasswordFormData {
     password: string;
@@ -16,7 +17,7 @@ export default function ResetPassword() {
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
-
+    const navigate = useNavigate()
     // Get token from URL params
     const urlParams = new URLSearchParams(window.location.search);
     const token = urlParams.get('token') || 'sample-reset-token-12345';
@@ -245,6 +246,7 @@ export default function ResetPassword() {
                 <p className="text-center text-sm text-gray-500 mt-8">
                     Remember your password?{' '}
                     <button
+                        onClick={() => navigate("/login")}
                         type="button"
                         className="text-violet-600 hover:text-violet-700 font-medium"
                     >

@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { useForm, Controller } from 'react-hook-form';
-import { ShoppingBag, Mail, Lock, ArrowLeft, Eye, EyeOff } from 'lucide-react';
+import { ShoppingBag, Mail, Lock, Eye, EyeOff, ArrowLeft } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useNavigate } from 'react-router-dom';
 
 interface LoginFormData {
     email: string;
@@ -14,7 +15,7 @@ interface LoginFormData {
 export default function Login() {
     const [showPassword, setShowPassword] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
-
+    const navigate = useNavigate()
     const {
         control,
         handleSubmit,
@@ -39,8 +40,8 @@ export default function Login() {
     return (
         <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center px-6 py-12">
             <div className="w-full max-w-md">
-                {/* Back to Home */}
                 <button
+                    onClick={() => navigate("/")}
                     className="mb-8 text-gray-600 hover:text-gray-900 flex items-center space-x-2 transition-colors"
                 >
                     <ArrowLeft className="w-4 h-4" />
@@ -49,7 +50,7 @@ export default function Login() {
 
                 {/* Logo */}
                 <div className="flex items-center justify-center mb-8">
-                    <div className="w-14 h-14 bg-gradient-to-br from-violet-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg">
+                    <div onClick={() => navigate("/")} className="w-14 h-14 bg-gradient-to-br from-violet-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg">
                         <ShoppingBag className="w-8 h-8 text-white" />
                     </div>
                 </div>
@@ -107,6 +108,7 @@ export default function Login() {
                                         Password
                                     </Label>
                                     <button
+                                        onClick={() => navigate("/forgot-password")}
                                         type="button"
                                         className="text-sm text-violet-600 hover:text-violet-700 font-medium"
                                     >
@@ -179,6 +181,7 @@ export default function Login() {
                                 <p className="text-sm text-gray-600">
                                     Don't have an account?{' '}
                                     <button
+                                        onClick={() => navigate("/register")}
                                         type="button"
                                         className="text-violet-600 hover:text-violet-700 font-medium"
                                     >

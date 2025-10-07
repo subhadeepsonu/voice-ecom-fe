@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useNavigate } from 'react-router-dom';
 
 interface SignUpFormData {
     email: string;
@@ -47,12 +48,13 @@ export default function Register() {
         { text: 'Contains a number', met: /\d/.test(password || '') },
         { text: 'Contains a letter', met: /[a-zA-Z]/.test(password || '') },
     ];
-
+    const navigate = useNavigate()
     return (
         <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center px-6 py-12">
             <div className="w-full max-w-md">
                 {/* Back to Home */}
                 <button
+                    onClick={() => navigate("/")}
                     className="mb-8 text-gray-600 hover:text-gray-900 flex items-center space-x-2 transition-colors"
                 >
                     <ArrowLeft className="w-4 h-4" />
@@ -242,6 +244,7 @@ export default function Register() {
                                 <p className="text-sm text-gray-600">
                                     Already have an account?{' '}
                                     <button
+                                        onClick={() => navigate("/login")}
                                         type="button"
                                         className="text-violet-600 hover:text-violet-700 font-medium"
                                     >

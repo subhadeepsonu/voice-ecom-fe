@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import MessageCard from '@/components/message';
 import { Button } from '@/components/ui/button';
-import { Send } from 'lucide-react';
+import { Send, Bot } from 'lucide-react';
 import { useMessages } from '@/store/message-store';
 import useChat from '@/hooks/use-chat';
 
@@ -39,8 +39,8 @@ export default function Conversation() {
             {/* Header */}
             <div className="border-b bg-white px-4 py-3 shadow-sm">
                 <div className="max-w-4xl mx-auto">
-                    <h1 className="text-xl font-semibold text-gray-900">Shopping Assistant</h1>
-                    <p className="text-sm text-gray-500">Ask me about products, orders, or your cart</p>
+                    <h1 className="text-xl font-semibold bg-gradient-to-r from-violet-600 to-purple-600 bg-clip-text text-transparent">Shopping Assistant</h1>
+                    <p className="text-sm text-gray-600">Ask me about products, orders, or your cart</p>
                 </div>
             </div>
 
@@ -53,14 +53,14 @@ export default function Conversation() {
 
                     {loading && (
                         <div className="flex gap-3">
-                            <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center">
-                                <span className="text-xs">🤖</span>
+                            <div className="flex-shrink-0 w-8 h-8 rounded-full bg-violet-100 flex items-center justify-center">
+                                <Bot className="w-5 h-5 text-violet-600" />
                             </div>
-                            <div className="bg-white border shadow-sm rounded-lg px-4 py-3">
+                            <div className="bg-white border border-gray-100 shadow-sm rounded-2xl rounded-tl-sm px-4 py-3">
                                 <div className="flex gap-1">
-                                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" />
-                                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }} />
-                                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }} />
+                                    <div className="w-2 h-2 bg-violet-400 rounded-full animate-bounce" />
+                                    <div className="w-2 h-2 bg-violet-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }} />
+                                    <div className="w-2 h-2 bg-violet-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }} />
                                 </div>
                             </div>
                         </div>
@@ -80,14 +80,14 @@ export default function Conversation() {
                             onChange={(e) => setInput(e.target.value)}
                             onKeyDown={handleKeyDown}
                             placeholder="Type your message..."
-                            className="flex-1 resize-none rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[44px] max-h-32"
+                            className="flex-1 resize-none rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 min-h-[44px] max-h-32"
                             rows={1}
                             disabled={loading}
                         />
                         <Button
                             onClick={handleSend}
                             disabled={!input.trim() || loading}
-                            className="h-11 px-4"
+                            className="h-11 px-4 bg-violet-600 hover:bg-violet-700"
                         >
                             <Send className="w-4 h-4" />
                         </Button>

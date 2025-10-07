@@ -9,14 +9,15 @@ export default function MessageCard({ cart, orders, products, messageType, messa
     useEffect(() => {
         console.log(products)
     }, [])
+
     if (userType === "user") {
         return (
             <div className="flex gap-3 flex-row-reverse">
-                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center">
+                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center">
                     <User className="w-5 h-5 text-white" />
                 </div>
                 <div className="flex-1 max-w-2xl flex flex-col items-end">
-                    <div className="rounded-lg px-4 py-2 bg-blue-500 text-white">
+                    <div className="rounded-2xl rounded-tr-sm px-4 py-3 bg-gradient-to-br from-violet-600 to-purple-600 text-white shadow-sm">
                         <p className="text-sm whitespace-pre-wrap">{message}</p>
                     </div>
                 </div>
@@ -27,11 +28,11 @@ export default function MessageCard({ cart, orders, products, messageType, messa
     // AI messages - can have text + data
     return (
         <div className="flex gap-3">
-            <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center">
-                <Bot className="w-5 h-5 text-gray-600" />
+            <div className="flex-shrink-0 w-8 h-8 rounded-full bg-violet-100 flex items-center justify-center">
+                <Bot className="w-5 h-5 text-violet-600" />
             </div>
             <div className="flex-1 max-w-2xl">
-                <div className="bg-white border shadow-sm rounded-lg p-4 space-y-4">
+                <div className="bg-white border border-gray-100 shadow-sm rounded-2xl rounded-tl-sm p-4 space-y-4">
                     {/* Message Text - Always displayed */}
                     {message && (
                         <div className="text-sm text-gray-800 whitespace-pre-wrap">
@@ -42,7 +43,7 @@ export default function MessageCard({ cart, orders, products, messageType, messa
                     {/* Product Display */}
                     {messageType === "Product" && products.length > 0 && (
                         <div className="space-y-3">
-                            <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
+                            <div className="flex items-center gap-2 text-sm font-medium text-violet-700">
                                 <ShoppingBag className="w-4 h-4" />
                                 <span>Products ({products.length})</span>
                             </div>
@@ -56,7 +57,7 @@ export default function MessageCard({ cart, orders, products, messageType, messa
 
                     {messageType === "Order" && orders.length > 0 && (
                         <div className="space-y-3">
-                            <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
+                            <div className="flex items-center gap-2 text-sm font-medium text-violet-700">
                                 <Package className="w-4 h-4" />
                                 <span>Order Items ({orders.length})</span>
                             </div>
@@ -82,7 +83,7 @@ export default function MessageCard({ cart, orders, products, messageType, messa
 
                     {messageType === "Cart" && cart.length > 0 && (
                         <div className="space-y-3">
-                            <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
+                            <div className="flex items-center gap-2 text-sm font-medium text-violet-700">
                                 <ShoppingCart className="w-4 h-4" />
                                 <span>Shopping Cart ({cart.length} items)</span>
                             </div>
@@ -127,5 +128,6 @@ export default function MessageCard({ cart, orders, products, messageType, messa
                 </div>
 
             </div>
-        </div>)
+        </div>
+    )
 }

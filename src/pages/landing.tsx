@@ -1,9 +1,11 @@
 import { ShoppingBag, Sparkles, MessageSquare, Zap, Shield, ArrowRight } from 'lucide-react';
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { useNavigate } from 'react-router-dom';
 
 
 export default function Landing() {
+    const navigate = useNavigate()
     return (
         <div className="min-h-screen bg-white">
             {/* Navigation */}
@@ -17,12 +19,14 @@ export default function Landing() {
                     </div>
                     <div className="flex space-x-3">
                         <Button
+                            onClick={() => navigate("/login")}
                             variant="ghost"
                             className="text-gray-600 hover:text-gray-900 hover:bg-gray-100"
                         >
                             Sign In
                         </Button>
                         <Button
+                            onClick={() => navigate("/register")}
                             className="bg-violet-600 hover:bg-violet-700 text-white"
                         >
                             Get Started
@@ -52,6 +56,7 @@ export default function Landing() {
 
                     <div className="flex flex-col sm:flex-row justify-center gap-4 mb-16">
                         <Button
+                            onClick={() => navigate("/login")}
                             size="lg"
                             className="bg-violet-600 hover:bg-violet-700 text-white text-lg px-8 py-6"
                         >
@@ -186,6 +191,7 @@ export default function Landing() {
                         Join thousands of shoppers who've discovered a smarter way to buy online.
                     </p>
                     <Button
+                        onClick={() => navigate("/register")}
                         size="lg"
                         className="bg-violet-600 hover:bg-violet-700 text-white text-lg px-10 py-6"
                     >
