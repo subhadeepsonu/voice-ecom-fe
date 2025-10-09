@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useNavigate } from 'react-router-dom';
+import useAuth from '@/hooks/use-auth';
 
 interface ResetPasswordFormData {
     password: string;
@@ -15,24 +16,20 @@ interface ResetPasswordFormData {
 export default function ResetPassword() {
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-    const [isLoading, setIsLoading] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
-    const navigate = useNavigate()
-    // Get token from URL params
+    const navigate = useNavigate();
     const urlParams = new URLSearchParams(window.location.search);
     const token = urlParams.get('token') || 'sample-reset-token-12345';
 
-    const {
-        control,
-        handleSubmit,
-        watch,
-        formState: { errors },
-    } = useForm<ResetPasswordFormData>({
+    const { control, handleSubmit, watch, formState: { errors } } = useForm<ResetPasswordFormData>({
         defaultValues: {
             password: '',
             confirmPassword: '',
         },
     });
+
+    const { resetPassword } = useAuth();
+    const isLoading = resetPassword.isPending;
 
     const password = watch('password');
 
@@ -42,20 +39,18 @@ export default function ResetPassword() {
         { text: 'Contains a letter', met: /[a-zA-Z]/.test(password || '') },
     ];
 
-    const onSubmit = async (data: ResetPasswordFormData) => {
-        setIsLoading(true);
-
-        // Simulate API call
-        setTimeout(() => {
-            console.log('Password reset with token:', token, 'New password:', data.password);
-            setIsSuccess(true);
-            setIsLoading(false);
-
-            // Redirect after success
-            setTimeout(() => {
-                alert('Password reset successful! Redirecting to login...');
-            }, 2000);
-        }, 1500);
+    const onSubmit = (data: ResetPasswordFormData) => {
+        resetPassword.mutate(
+            {
+                token,
+                password: data.password
+            },
+            {
+                onSuccess: () => {
+                    setIsSuccess(true);
+                }
+            }
+        );
     };
 
     if (isSuccess) {
@@ -85,6 +80,7 @@ export default function ResetPassword() {
 
                                 <Button
                                     className="w-full h-12 bg-violet-600 hover:bg-violet-700 text-white text-base font-medium"
+                                    onClick={() => navigate('/login')}
                                 >
                                     Continue to Login
                                 </Button>

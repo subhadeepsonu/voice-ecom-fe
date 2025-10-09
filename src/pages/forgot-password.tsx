@@ -5,37 +5,33 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import useAuth from '@/hooks/use-auth';
 
 interface ForgotPasswordFormData {
     email: string;
 }
 
 export default function ForgotPassword() {
-    const [isLoading, setIsLoading] = useState(false);
     const [emailSent, setEmailSent] = useState(false);
 
-    const {
-        control,
-        handleSubmit,
-        formState: { errors },
-        watch,
-    } = useForm<ForgotPasswordFormData>({
+    const { control, handleSubmit, getValues, formState: { errors } } = useForm<ForgotPasswordFormData>({
         defaultValues: {
             email: '',
         },
     });
 
-    const emailValue = watch('email');
+    const { forgotPassword } = useAuth();
+    const isLoading = forgotPassword.isPending;
 
-    const onSubmit = async (data: ForgotPasswordFormData) => {
-        setIsLoading(true);
-
-        setTimeout(() => {
-            console.log('Password reset requested for:', data.email);
-            setEmailSent(true);
-            setIsLoading(false);
-        }, 1500);
+    const onSubmit = (data: ForgotPasswordFormData) => {
+        forgotPassword.mutate({ email: data.email }, {
+            onSuccess: () => {
+                setEmailSent(true);
+            }
+        });
     };
+
+    const emailValue = getValues('email');
 
     if (emailSent) {
         return (
@@ -172,18 +168,6 @@ export default function ForgotPassword() {
                                     'Send Reset Link'
                                 )}
                             </Button>
-
-                            {/* Back to Login Link */}
-                            <div className="text-center">
-                                <button
-                                    type="button"
-                                    onClick={() => window.history.back()}
-                                    className="text-sm text-gray-600 hover:text-gray-900 flex items-center justify-center space-x-1"
-                                >
-                                    <ArrowLeft className="w-4 h-4" />
-                                    <span>Back to login</span>
-                                </button>
-                            </div>
                         </div>
                     </CardContent>
                 </Card>
